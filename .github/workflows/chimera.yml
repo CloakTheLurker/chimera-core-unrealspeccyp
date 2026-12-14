@@ -12,10 +12,17 @@
 name: chimera-core-unrealspeccyp CI
 
 on:
+  # Documentation-only changes do not need the build and tests.
   push:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
 
 concurrency:
