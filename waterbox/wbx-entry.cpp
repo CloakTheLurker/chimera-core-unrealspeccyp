@@ -22,7 +22,7 @@
 #include <waterbox_settings.h>
 
 static Machine* g_machine = 0;
-static uint32_t g_bgra[320 * 240]; // == VideoWidth * VideoHeight (a static call is not a constant-expression)
+ECL_INVISIBLE static uint32_t g_bgra[320 * 240]; // == VideoWidth * VideoHeight (a static call is not a constant-expression)
 static int16_t g_audio[2048]; // > one frame (882 pairs) with headroom
 static uint32_t g_audioCount = 0; // stereo pairs in g_audio after the frame
 // Why Init refused the mounted file, if it did: the engine shows this after the
@@ -44,6 +44,17 @@ int g_wbx_inputWasRead = 0;
 // machine that started. int32_t makes the whole register say 1.
 ECL_EXPORT int32_t Init(void) {
   g_loadError[0] = 0;
+  static const char* const kRequiredRoms[] = {
+    "sos128_0.rom", "sos128_1.rom", "sos48.rom", "service.rom", "dos513f.rom"
+  };
+  for(size_t i = 0; i < sizeof(kRequiredRoms) / sizeof(kRequiredRoms[0]); ++i) {
+    FILE* f = fopen(kRequiredRoms[i], "rb");
+    if(!f) {
+      snprintf(g_loadError, sizeof g_loadError, "missing required firmware: %s", kRequiredRoms[i]);
+      return 0;
+    }
+    fclose(f);
+  }
   g_machine = new Machine();
   char machine[16] = {0};
   int mode48k = 0; // default machine is the 128K Pentagon (status quo)
