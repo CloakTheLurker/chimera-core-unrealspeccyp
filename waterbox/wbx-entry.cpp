@@ -22,7 +22,7 @@
 #include <waterbox_settings.h>
 
 static Machine* g_machine = 0;
-static uint32_t g_bgra[320 * 240]; // == VideoWidth * VideoHeight (a static call is not a constant-expression)
+ECL_INVISIBLE static uint32_t g_bgra[320 * 240]; // == VideoWidth * VideoHeight (a static call is not a constant-expression)
 static int16_t g_audio[2048]; // > one frame (882 pairs) with headroom
 static uint32_t g_audioCount = 0; // stereo pairs in g_audio after the frame
 // Why Init refused the mounted file, if it did: the engine shows this after the
